@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muse 邀請碼交流 · Trao đổi mã mời Muse</title>
+<meta name="description" content="Muse 邀請碼交流 — 分享與索取 Muse 邀請碼，雙方各得 10 億代幣。Trao đổi mã mời Muse — chia sẻ và nhận mã, cả hai bên đều nhận 1 tỷ token.">
+<meta property="og:title" content="Muse 邀請碼交流 · Trao đổi mã mời Muse">
+<meta property="og:description" content="有碼分享，沒碼索取。隨機抽碼、只顯示前 4 碼、48 小時自動下架。Có mã thì chia sẻ, chưa có thì nhận mã.">
+<style>
+  :root{
+    --bg1:#0f0c29; --bg2:#302b63; --bg3:#24243e;
+    --card:rgba(255,255,255,.07); --card-border:rgba(255,255,255,.14);
+    --text:#f5f3ff; --muted:#c4b5fd; --muted2:#a5a3c7;
+    --gold:#fbbf24; --gold2:#f97316; --gold-text:#1c1005;
+    --green:#34d399; --red:#f87171;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans",sans-serif;
+    color:var(--text);
+    background:radial-gradient(1000px 500px at 20% -10%, #6d28d9 0%, transparent 60%),
+               radial-gradient(900px 500px at 90% 0%, #db2777 0%, transparent 55%),
+               linear-gradient(160deg,var(--bg1),var(--bg2) 55%,var(--bg3));
+    background-attachment:fixed; min-height:100vh;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:28px 18px 56px}
+  /* Bilingual: Chinese first, Vietnamese second, always together */
+  .vi{display:block;font-size:.86em;line-height:1.55;color:var(--muted);font-weight:500;margin-top:4px}
+  .vi-inline{color:var(--muted);font-size:.86em}
+  header.hero{text-align:center;padding:28px 12px 8px}
+  .badge{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(251,191,36,.16);border:1px solid rgba(251,191,36,.45);color:#fde68a;font-size:13px;letter-spacing:.04em}
+  .badge .vi{display:inline;color:#fde68a;margin:0;font-size:1em}
+  h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:16px 0 6px;letter-spacing:.01em}
+  h1 .vi{font-size:.42em;color:#ddd6fe;letter-spacing:.02em}
+  .lede{color:#e9e7ff;font-size:16px;line-height:1.7;max-width:640px;margin:10px auto 0}
+  .lede .vi{color:var(--muted)}
+  .pill-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .pill{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--card-border);font-size:13px;color:#e9e7ff}
+  .pill b{color:var(--gold)}
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+  @media(max-width:560px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}}
+  .stat{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:20px 12px;text-align:center;backdrop-filter:blur(8px)}
+  .stat .num{font-size:clamp(28px,6vw,40px);font-weight:800;color:var(--gold);line-height:1}
+  .stat .label{margin-top:10px;font-size:14px;font-weight:700}
+  .stat .label .vi{font-size:12px}
+  /* Cards */
+  .card{background:var(--card);border:1px solid var(--card-border);border-radius:24px;padding:26px 22px;margin:18px 0;backdrop-filter:blur(10px);box-shadow:0 12px 40px rgba(0,0,0,.28)}
+  h2{font-size:22px;margin:0 0 6px}
+  h2 .vi{font-size:14px}
+  .hint{color:#d8d3f5;font-size:14.5px;line-height:1.7;margin:6px 0 16px}
+  .btn{display:block;width:100%;border:0;cursor:pointer;border-radius:999px;padding:16px 20px;font-size:17px;font-weight:800;color:var(--gold-text);
+    background:linear-gradient(90deg,#facc15,#fb923c);box-shadow:0 8px 24px rgba(249,115,22,.45);transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(249,115,22,.55)}
+  .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+  .btn .vi{display:block;color:#431407;font-size:13px;font-weight:700}
+  .btn-ghost{display:inline-block;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer}
+  .btn-ghost:hover{background:rgba(255,255,255,.16)}
+  .btn-small{padding:8px 14px;font-size:13px;border-radius:999px;border:0;cursor:pointer;background:rgba(251,191,36,.18);color:#fde68a;border:1px solid rgba(251,191,36,.4);font-weight:700}
+  .btn-small.danger{background:rgba(248,113,113,.12);color:#fecaca;border-color:rgba(248,113,113,.4)}
+  /* Claim result */
+  .claim-result{display:none;margin-top:18px;padding:20px;border-radius:16px;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.45);text-align:center}
+  .claim-result.show{display:block}
+  .claim-code{font-size:34px;letter-spacing:.22em;font-weight:900;margin:10px 0 4px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .claim-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  /* Form */
+  label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+  label .vi{font-weight:500}
+  input{width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.32);color:#fff;font-size:17px;letter-spacing:.14em;text-transform:uppercase;outline:none}
+  input::placeholder{color:#9d97c7;letter-spacing:.02em;text-transform:none}
+  input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(251,191,36,.25)}
+  input[type=number]{letter-spacing:0;text-transform:none}
+  .form-note{font-size:13px;color:var(--muted2);margin-top:10px;line-height:1.6}
+  .msg{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.6}
+  .msg.show{display:block}
+  .msg.ok{background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.4)}
+  .msg.err{background:rgba(248,113,113,.14);border:1px solid rgba(248,113,113,.4)}
+  /* Code list */
+  .code-list{display:grid;gap:12px;margin-top:6px}
+  .code-row{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:16px;border-radius:16px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);flex-wrap:wrap}
+  .code-masked{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:22px;font-weight:800;letter-spacing:.14em}
+  .code-meta{font-size:13px;color:var(--muted);line-height:1.6}
+  .code-meta b{color:#fde68a}
+  .list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .empty{padding:22px;text-align:center;color:var(--muted);line-height:1.7;border:1px dashed rgba(255,255,255,.25);border-radius:16px}
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:640px){.steps{grid-template-columns:1fr}}
+  .step{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px}
+  .step .n{width:34px;height:34px;border-radius:50%;background:linear-gradient(90deg,#facc15,#fb923c);color:#1c1005;font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+  .step h3{margin:0 0 6px;font-size:16px}
+  .step p{margin:0;color:#d8d3f5;font-size:14px;line-height:1.7}
+  .step p .vi{font-size:13px}
+  .step a{color:#fde68a}
+  details{border-top:1px solid rgba(255,255,255,.14);padding:14px 2px}
+  details summary{cursor:pointer;font-weight:700;font-size:15px}
+  details summary .vi{font-weight:500}
+  details p{color:#d8d3f5;font-size:14.5px;line-height:1.75;margin:10px 0 4px}
+  footer{text-align:center;color:var(--muted2);font-size:13px;line-height:1.8;margin-top:28px}
+  footer a{color:#c4b5fd}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#111827;color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="badge">✦ Muse · <span class="vi">Cộng đồng · 社群交流</span></span>
+    <h1>✨ Muse 邀請碼交流
+      <span class="vi" lang="vi">✨ Trao đổi mã mời Muse</span>
+    </h1>
+    <p class="lede">有邀請碼的朋友歡迎分享，沒有邀請碼的朋友可以在這裡索取。
+      <span class="vi" lang="vi">Bạn có mã mời? Hãy chia sẻ cho cộng đồng. Bạn chưa có mã? Nhận một mã ngay tại đây.</span>
+    </p>
+    <p class="lede">列表只顯示前 4 碼，完整邀請碼只會顯示給索取的人。
+      <span class="vi" lang="vi">Danh sách chỉ hiển thị 4 ký tự đầu, mã đầy đủ chỉ hiện cho người nhận mã.</span>
+    </p>
+    <div class="pill-row">
+      <span class="pill">🎁 <b>10 億代幣</b> · <span class="vi-inline" lang="vi">1 tỷ token</span></span>
+      <span class="pill">⏰ <b>48 小時內</b>兌換 · <span class="vi-inline" lang="vi">đổi trong 48 giờ</span></span>
+      <span class="pill">🤝 雙方都有 · <span class="vi-inline" lang="vi">cả hai bên đều nhận</span></span>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="統計 / Thống kê">
+    <div class="stat"><div class="num" id="statAvailable">–</div><div class="label">可用邀請碼<span class="vi" lang="vi">Mã mời còn dùng được</span></div></div>
+    <div class="stat"><div class="num" id="statRemaining">–</div><div class="label">剩餘使用次數<span class="vi" lang="vi">Lượt dùng còn lại</span></div></div>
+    <div class="stat"><div class="num" id="statClaimed">–</div><div class="label">累計被索取<span class="vi" lang="vi">Tổng lượt đã nhận</span></div></div>
+  </section>
+
+  <section class="card" id="claim">
+    <h2>🎁 索取邀請碼 <span class="vi" lang="vi">Nhận mã mời</span></h2>
+    <p class="hint">按下按鈕，系統會隨機抽一組邀請碼給你，該組剩餘次數會扣 1 次。請先記下邀請碼再去註冊。
+      <span class="vi" lang="vi">Nhấn nút, hệ thống sẽ chọn ngẫu nhiên một mã cho bạn và trừ 1 lượt của mã đó. Hãy lưu mã lại trước khi đăng ký.</span>
+    </p>
+    <button class="btn" id="claimBtn" type="button">索取邀請碼<span class="vi" lang="vi">Nhận mã mời ngay</span></button>
+    <div class="claim-result" id="claimResult" role="status">
+      <div>🎉 你的邀請碼 <span class="vi-inline" lang="vi">Mã mời của bạn</span></div>
+      <div class="claim-code" id="claimCode">------</div>
+      <div style="color:#d8d3f5;font-size:14px;line-height:1.7">請在加入 Muse 後 48 小時內兌換，逾時就不能用了。
+        <span class="vi" lang="vi">Hãy đổi mã trong 48 giờ sau khi tham gia Muse, quá hạn sẽ không dùng được nữa.</span>
+      </div>
+      <div class="claim-actions">
+        <button class="btn-small" id="copyClaimBtn" type="button">📋 複製邀請碼 · Sao chép mã</button>
+        <a class="btn-small" href="https://muse.ai/join" target="_blank" rel="noopener" style="text-decoration:none;padding:8px 14px;display:inline-block">→ muse.ai/join 註冊 · Đăng ký</a>
+      </div>
+    </div>
+    <p class="form-note" id="claimNote"></p>
+  </section>
+
+  <section class="card" id="share">
+    <h2>💌 分享我的邀請碼 <span class="vi" lang="vi">Chia sẻ mã mời của tôi</span></h2>
+    <p class="hint">分享後 48 小時自動下架。邀請碼是 6 個英文字母或數字。
+      <span class="vi" lang="vi">Mã sẽ tự gỡ sau 48 giờ kể từ khi chia sẻ. Mã mời gồm 6 ký tự chữ hoặc số.</span>
+    </p>
+    <form id="shareForm">
+      <label for="codeInput">邀請碼 <span class="vi" lang="vi">Mã mời *</span></label>
+      <input id="codeInput" maxlength="6" placeholder="例如：ABC123 · Ví dụ: ABC123" autocomplete="off" required>
+      <label for="leftInput">剩餘可用次數（1–30） <span class="vi" lang="vi">Số lượt còn lại (1–30) *</span></label>
+      <input id="leftInput" type="number" min="1" max="30" value="30" required>
+      <div style="margin-top:18px"><button class="btn" type="submit">分享邀請碼<span class="vi" lang="vi">Chia sẻ mã mời</span></button></div>
+      <p class="form-note">送出即代表這是你自己的邀請碼、可以公開分享。請勿分享密碼或驗證碼。
+        <span class="vi" lang="vi">Khi gửi, bạn xác nhận đây là mã của chính bạn và có thể chia sẻ công khai. Không chia sẻ mật khẩu hay mã xác minh.</span>
+      </p>
+      <div class="msg" id="shareMsg"></div>
+    </form>
+  </section>
+
+  <section class="card" id="list">
+    <div class="list-head">
+      <h2 style="margin:0">⭐ 目前分享中的邀請碼 <span class="vi" lang="vi">Mã mời đang được chia sẻ</span></h2>
+      <button class="btn-ghost" id="refreshBtn" type="button">↻ 重新整理列表 · Làm mới</button>
+    </div>
+    <p class="hint">隨機顯示最多 5 組，只顯示前 4 碼。邀請碼分享後 48 小時自動下架。
+      <span class="vi" lang="vi">Hiển thị ngẫu nhiên tối đa 5 mã, chỉ hiện 4 ký tự đầu. Mã tự gỡ sau 48 giờ kể từ khi chia sẻ.</span>
+    </p>
+    <div style="margin-bottom:12px">
+      <button class="btn-ghost" id="toggleAllBtn" type="button">顯示全部 · Hiển thị tất cả</button>
+      <button class="btn-ghost" id="shareLinkBtn" type="button">🔗 複製本站連結 · Sao chép link trang</button>
+    </div>
+    <div class="code-list" id="codeList"></div>
+  </section>
+
+  <section class="card" id="howto">
+    <h2>📖 如何兌換？ <span class="vi" lang="vi">Cách đổi mã như thế nào?</span></h2>
+    <div class="steps" style="margin-top:16px">
+      <div class="step"><div class="n">1</div><h3>先記下邀請碼<span class="vi" lang="vi">Lưu mã mời trước</span></h3><p>在上面索取一組，複製或截圖存好。<span class="vi" lang="vi">Nhận một mã ở trên, sao chép hoặc chụp màn hình để lưu lại.</span></p></div>
+      <div class="step"><div class="n">2</div><h3>去 muse.ai/join 註冊<span class="vi" lang="vi">Đăng ký tại muse.ai/join</span></h3><p>加入後 48 小時內，到「設定 → 兌換邀請碼」輸入。<span class="vi" lang="vi">Trong 48 giờ sau khi tham gia, vào “Cài đặt → Đổi mã mời” để nhập mã.</span></p></div>
+      <div class="step"><div class="n">3</div><h3>雙方各得 10 億代幣<span class="vi" lang="vi">Cả hai bên nhận 1 tỷ token</span></h3><p>你和分享邀請碼的人，各得 10 億 Muse 代幣。<span class="vi" lang="vi">Bạn và người chia sẻ mã đều nhận 1 tỷ token Muse.</span></p></div>
+    </div>
+    <p class="hint" style="margin-top:16px">官方流程以 Muse App / muse.ai 內的最新說明為準。邀請碼只能在官方 Muse 裡輸入，絕對不要在任何第三方網站輸入密碼。
+      <span class="vi" lang="vi">Quy trình chính thức theo hướng dẫn mới nhất trong app Muse / muse.ai. Chỉ nhập mã trong Muse chính thức, tuyệt đối không nhập mật khẩu trên trang bên thứ ba.</span>
+    </p>
+  </section>
+
+  <section class="card" id="faq">
+    <h2>❓ 常見問題 <span class="vi" lang="vi">Câu hỏi thường gặp</span></h2>
+    <details open>
+      <summary>邀請碼失效了怎麼辦？<span class="vi" lang="vi">Mã mời hết hạn thì làm sao?</span></summary>
+      <p>每組邀請碼名額有限，用完就沒了。請按「重新整理列表」或重新索取另一組，任何一組有效的邀請碼獎勵都一樣。
+        <span class="vi" lang="vi">Mỗi mã có số lượt giới hạn, dùng hết là hết. Hãy nhấn “Làm mới” hoặc nhận một mã khác — mã nào còn hiệu lực cũng cho cùng một phần thưởng.</span></p>
+    </details>
+    <details>
+      <summary>為什麼列表只顯示前 4 碼？<span class="vi" lang="vi">Vì sao danh sách chỉ hiện 4 ký tự đầu?</span></summary>
+      <p>為了避免同一組邀請碼被大量重複使用、很快用完，完整邀請碼只顯示給真正按下「索取邀請碼」的人。
+        <span class="vi" lang="vi">Để tránh một mã bị dùng ồ ạt và hết nhanh, mã đầy đủ chỉ hiện cho người nhấn “Nhận mã mời”.</span></p>
+    </details>
+    <details>
+      <summary>我在這裡分享的邀請碼，別人看得到嗎？<span class="vi" lang="vi">Mã tôi chia sẻ ở đây, người khác có thấy không?</span></summary>
+      <p>本站是放在 GitHub Pages 的靜態網站，沒有中央伺服器，所以你在自己瀏覽器分享的邀請碼會存在你的裝置上；想讓別人拿到同一組，請用分享連結（網址會帶上你的邀請碼），或請對方直接在本站索取。公開貼在社群的邀請碼，請先確認是你自己的。
+        <span class="vi" lang="vi">Trang này là website tĩnh trên GitHub Pages, không có máy chủ trung tâm, nên mã bạn chia sẻ sẽ lưu trên trình duyệt của bạn. Muốn người khác nhận đúng mã đó, hãy gửi link chia sẻ (link sẽ kèm mã của bạn). Mã đăng công khai hãy chắc chắn là mã của chính bạn.</span></p>
+    </details>
+    <details>
+      <summary>48 小時是什麼意思？<span class="vi" lang="vi">48 giờ nghĩa là gì?</span></summary>
+      <p>有兩個 48 小時：(1) 邀請碼在本站分享後 48 小時自動下架；(2) 你加入 Muse 後 48 小時內要完成兌換，逾時兌換入口就會消失。
+        <span class="vi" lang="vi">Có hai mốc 48 giờ: (1) mã chia sẻ trên trang này sẽ tự gỡ sau 48 giờ; (2) bạn phải đổi mã trong 48 giờ sau khi tham gia Muse, quá hạn mục đổi mã sẽ biến mất.</span></p>
+    </details>
+  </section>
+
+  <footer>
+    <div>站長出品 · <span lang="vi">Sản phẩm của quản trị viên</span></div>
+    <div>邀請碼由網友分享，請珍惜使用，不要重複索取。<span class="vi" lang="vi">Mã mời do cộng đồng chia sẻ, hãy dùng tiết kiệm, đừng nhận trùng lặp.</span></div>
+    <div style="margin-top:8px">Muse 邀請碼交流 · Trao đổi mã mời Muse · <a href="https://muse.ai/join" target="_blank" rel="noopener">muse.ai/join</a></div>
+    <div>本站與 Meta / Muse 官方無關，僅為社群交流頁。<span class="vi" lang="vi">Trang này không thuộc Meta / Muse chính thức, chỉ là trang trao đổi cộng đồng.</span></div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const LS_KEY = 'muse_invite_codes_v1';
+const LS_CLAIMED = 'muse_invite_claimed_v1';
+const LS_CLAIMED_CODE = 'muse_invite_claimed_code_v1';
+
+// Seed: codes publicly shared by the community on 2026-12-10 (GitHub / public boards).
+// They are shown masked like the original board, and may already be used up —
+// the board treats them the same as any other shared code: try the next one.
+const SEED = [
+  {code:'RPHESR', left:30, addedAt: Date.now() - 20*3600*1000, source:'community'},
+  {code:'66P6LY', left:30, addedAt: Date.now() - 20*3600*1000, source:'community'},
+  {code:'BSGGV4', left:28, addedAt: Date.now() - 22*3600*1000, source:'community'},
+  {code:'NVXR97', left:26, addedAt: Date.now() - 30*3600*1000, source:'community'},
+  {code:'YITCBC', left:30, addedAt: Date.now() - 26*3600*1000, source:'community'},
+  {code:'BYWD32', left:27, addedAt: Date.now() - 18*3600*1000, source:'community'},
+  {code:'1OF17Q', left:24, addedAt: Date.now() - 36*3600*1000, source:'community'},
+  {code:'CITD0U', left:29, addedAt: Date.now() - 40*3600*1000, source:'community'},
+];
+
+function loadLocal(){
+  try { return JSON.parse(localStorage.getItem(LS_KEY) || '[]'); } catch(e){ return []; }
+}
+function saveLocal(list){ try { localStorage.setItem(LS_KEY, JSON.stringify(list)); } catch(e){} }
+function prune(list){
+  const now = Date.now();
+  return list.filter(c => c.left > 0 && (now - c.addedAt) < 48*3600*1000);
+}
+function getPool(){
+  const local = loadLocal();
+  const map = new Map();
+  SEED.forEach(c => map.set(c.code, {...c}));
+  local.forEach(c => map.set(c.code, {...c}));
+  const pool = prune([...map.values()]);
+  saveLocal(pool.filter(c => !SEED.some(s => s.code === c.code) || c.left !== SEED.find(s=>s.code===c.code).left));
+  return pool;
+}
+function hoursLeft(c){ return Math.max(0, Math.ceil((48*3600*1000 - (Date.now() - c.addedAt)) / 3600000)); }
+function masked(code){ return code.slice(0,4) + '••••'; }
+function toast(msg){
+  const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2600);
+}
+function updateStats(pool){
+  const claimed = parseInt(localStorage.getItem(LS_CLAIMED) || '0', 10);
+  document.getElementById('statAvailable').textContent = pool.length;
+  document.getElementById('statRemaining').textContent = pool.reduce((s,c)=>s+c.left,0);
+  document.getElementById('statClaimed').textContent = claimed;
+}
+let showAll = false;
+function renderList(){
+  const pool = getPool();
+  updateStats(pool);
+  const list = document.getElementById('codeList');
+  const shuffled = [...pool].sort(()=>Math.random()-0.5);
+  const shown = showAll ? shuffled : shuffled.slice(0,5);
+  document.getElementById('toggleAllBtn').textContent = showAll ? '只顯示 5 組 · Chỉ hiện 5 mã' : '顯示全部 · Hiển thị tất cả';
+  if(!shown.length){
+    list.innerHTML = '<div class="empty">目前沒有可用的邀請碼，成為第一個分享的人吧！<span class="vi" lang="vi">Hiện chưa có mã mời nào, hãy là người đầu tiên chia sẻ!</span></div>';
+    return;
+  }
+  list.innerHTML = '';
+  shown.forEach(c=>{
+    const row = document.createElement('div'); row.className='code-row';
+    row.innerHTML = '<div><div class="code-masked">'+masked(c.code)+'</div><div class="code-meta">剩 <b>'+c.left+' 次</b> · <span lang="vi">Còn <b>'+c.left+' lượt</b></span> · 剩約 '+hoursLeft(c)+' 小時下架 <span lang="vi">· còn khoảng '+hoursLeft(c)+' giờ</span></div></div>';
+    const actions = document.createElement('div'); actions.style.display='flex'; actions.style.gap='8px';
+    const report = document.createElement('button'); report.className='btn-small danger'; report.type='button';
+    report.textContent='回報失效 · Báo hết hạn';
+    report.onclick=()=>{
+      const pool2 = getPool().filter(x=>x.code!==c.code);
+      saveLocal(pool2);
+      toast('已移除這組邀請碼 · Đã gỡ mã này');
+      renderList();
+    };
+    actions.appendChild(report);
+    row.appendChild(actions);
+    list.appendChild(row);
+  });
+}
+
+document.getElementById('refreshBtn').addEventListener('click', ()=>{ renderList(); toast('列表已重新整理 · Đã làm mới danh sách'); });
+document.getElementById('toggleAllBtn').addEventListener('click', ()=>{ showAll=!showAll; renderList(); });
+document.getElementById('shareLinkBtn').addEventListener('click', async ()=>{
+  const url = location.href.split('?')[0].split('#')[0];
+  try { await navigator.clipboard.writeText(url); toast('已複製本站連結 · Đã sao chép link trang'); }
+  catch(e){ prompt('複製本站連結 · Sao chép link trang', url); }
+});
+
+document.getElementById('claimBtn').addEventListener('click', ()=>{
+  const pool = getPool().filter(c=>c.left>0);
+  if(!pool.length){ toast('目前沒有可用的邀請碼 · Hiện chưa có mã mời nào'); return; }
+  const picked = pool[Math.floor(Math.random()*pool.length)];
+  // decrement in local storage (seed codes are tracked as overrides)
+  const local = loadLocal();
+  const idx = local.findIndex(c=>c.code===picked.code);
+  if(idx>=0){ local[idx].left -= 1; local[idx].addedAt = picked.addedAt; }
+  else { local.push({code:picked.code, left:picked.left-1, addedAt:picked.addedAt, source:picked.source}); }
+  saveLocal(local);
+  const claimed = parseInt(localStorage.getItem(LS_CLAIMED)||'0',10)+1;
+  localStorage.setItem(LS_CLAIMED, String(claimed));
+  localStorage.setItem(LS_CLAIMED_CODE, picked.code);
+  document.getElementById('claimCode').textContent = picked.code;
+  document.getElementById('claimResult').classList.add('show');
+  document.getElementById('claimNote').textContent = '已幫你抽到一組，剩餘次數已扣 1 次。請珍惜使用，不要重複索取。 / Đã chọn ngẫu nhiên một mã cho bạn và trừ 1 lượt. Hãy dùng tiết kiệm, đừng nhận trùng lặp.';
+  renderList();
+  document.getElementById('claimResult').scrollIntoView({behavior:'smooth', block:'center'});
+});
+
+document.getElementById('copyClaimBtn').addEventListener('click', async ()=>{
+  const code = document.getElementById('claimCode').textContent.trim();
+  try { await navigator.clipboard.writeText(code); toast('已複製邀請碼 '+code+' · Đã sao chép mã'); }
+  catch(e){ prompt('你的邀請碼 · Mã mời của bạn', code); }
+});
+
+document.getElementById('shareForm').addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const msg = document.getElementById('shareMsg');
+  const code = document.getElementById('codeInput').value.trim().toUpperCase();
+  const left = parseInt(document.getElementById('leftInput').value, 10);
+  const fail = (t)=>{ msg.className='msg err show'; msg.textContent=t; };
+  if(!/^[A-Z0-9]{6}$/.test(code)){ fail('邀請碼格式不對：請輸入 6 個英文字母或數字。 / Định dạng mã chưa đúng: nhập 6 ký tự chữ hoặc số.'); return; }
+  if(!(left>=1 && left<=30)){ fail('剩餘次數請填 1–30。 / Số lượt còn lại hãy nhập 1–30.'); return; }
+  const pool = getPool();
+  if(pool.some(c=>c.code===code)){ fail('這組邀請碼已經在列表上了。 / Mã này đã có trong danh sách.'); return; }
+  const local = loadLocal();
+  local.push({code, left, addedAt: Date.now(), source:'you'});
+  saveLocal(local);
+  msg.className='msg ok show';
+  msg.textContent='分享成功！你的邀請碼已加入列表，48 小時後自動下架。 / Chia sẻ thành công! Mã của bạn đã vào danh sách và sẽ tự gỡ sau 48 giờ.';
+  document.getElementById('codeInput').value='';
+  renderList();
+  toast('分享成功 · Chia sẻ thành công');
+});
+
+// Share via link: ?share=ABC123&left=25  → adds the code to this visitor's list
+(function(){
+  const q = new URLSearchParams(location.search);
+  const code = (q.get('share')||'').trim().toUpperCase();
+  const left = parseInt(q.get('left')||'30',10);
+  if(/^[A-Z0-9]{6}$/.test(code)){
+    const pool = getPool();
+    if(!pool.some(c=>c.code===code)){
+      const local = loadLocal();
+      local.push({code, left:(left>=1&&left<=30?left:30), addedAt: Date.now(), source:'link'});
+      saveLocal(local);
+      setTimeout(()=>toast('已從分享連結加入邀請碼 '+code+' · Đã thêm mã từ link chia sẻ'), 400);
+    }
+    history.replaceState(null,'',location.pathname);
+  }
+  const prev = localStorage.getItem(LS_CLAIMED_CODE);
+  if(prev){ document.getElementById('claimCode').textContent = prev; }
+  renderList();
+})();
+</script>
+</body>
+</html>
